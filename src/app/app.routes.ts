@@ -9,6 +9,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'cocktails/:id',
+    loadComponent: () =>
+      import('@domains/cocktails/pages/cocktail-detail-page/cocktail-detail-page').then(
+        (m) => m.CocktailDetailPage,
+      ),
+  },
+  {
     path: '**',
     redirectTo: '',
   },
