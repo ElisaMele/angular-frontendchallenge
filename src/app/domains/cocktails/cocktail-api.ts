@@ -37,6 +37,13 @@ search(query: Signal<string>, type: Signal<SearchType>) {
       };
     });
   }
+
+  getById(id: Signal<string>) {
+    return httpResource<CocktailResponse>(() => ({
+      url: `${environment.apiUrl}/lookup.php`,
+      params: { i: id() },
+    }));
+  }
 }
 
 

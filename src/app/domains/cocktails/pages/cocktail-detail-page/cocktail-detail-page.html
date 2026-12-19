@@ -1,6 +1,10 @@
 <section class="max-w-4xl mx-auto p-6">
-  <a routerLink="/" class="text-sm text-slate-600 hover:text-slate-900">
-    ← Volver al listado
-  </a>
-  <h1 class="text-2xl font-bold mt-4">Detalle del cóctel #{{ id() }}</h1>
+    <a routerLink="/" class="text-sm text-slate-600 hover:text-slate-900">
+        ← Volver al listado
+    </a>
+    @if (cocktailResource.isLoading()) {
+    <p class="mt-4 text-slate-600">Cargando...</p>
+    } @else if (drink(); as cocktail) {
+    <h1 class="text-2xl font-bold mt-4">{{ cocktail.strDrink }}</h1>
+    }
 </section>
