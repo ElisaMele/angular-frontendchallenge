@@ -1,0 +1,25 @@
+<section class="max-w-7xl mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-6">Cócteles</h1>
+
+  @if (cocktails.isLoading()) {
+    <p class="py-8 text-slate-600">Cargando cócteles...</p>
+  } @else if (cocktails.error()) {
+    <p class="py-8 text-red-600">Ocurrió un error al cargar los cócteles.</p>
+  } @else {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      @for (drink of cocktails.value()?.drinks ?? []; track drink.idDrink) {
+        <article class="border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm">
+          <img
+            class="w-full aspect-square object-cover block"
+            [src]="drink.strDrinkThumb"
+            [alt]="drink.strDrink"
+            loading="lazy"
+          />
+          <h2 class="text-base font-medium p-3">{{ drink.strDrink }}</h2>
+        </article>
+      } @empty {
+        <p class="py-8 text-slate-600">No se encontraron cócteles.</p>
+      }
+    </div>
+  }
+</section>
