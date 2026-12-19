@@ -1,0 +1,9 @@
+<article class="border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+  <img
+    class="w-full aspect-square object-cover block"
+    [src]="drink().strDrinkThumb"
+    [alt]="drink().strDrink"
+    loading="lazy"
+  />
+  <h2 class="text-base font-medium p-3">{{ drink().strDrink }}</h2>
+</article>

@@ -1,8 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { CocktailApi, SearchType } from '@domains/cocktails/cocktail-api';
-
+import { CocktailCard } from '@domains/cocktails/components/cocktail-card/cocktail-card';
 @Component({
     selector: 'app-cocktail-list-page',
+    imports: [CocktailCard],
     templateUrl: './cocktail-list-page.html',
 })
 export class CocktailListPage {
