@@ -10,4 +10,9 @@ export class CocktailListPage {
 
   readonly query = signal('');
   readonly cocktails = this.cocktailApi.searchByName(this.query);
+
+  onSearch(event: Event, term: string): void {
+    event.preventDefault();
+    this.query.set(term.trim());
+  }
 }
