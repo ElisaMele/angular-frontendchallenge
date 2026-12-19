@@ -10,16 +10,29 @@ export class CocktailListPage {
 
   readonly query = signal('');
   readonly searchType = signal<SearchType>('name');
+  readonly searchError = signal('');
   readonly cocktails = this.cocktailApi.search(this.query, this.searchType);
 
   onSearch(event: Event, term: string, type: string): void {
     event.preventDefault();
-    this.searchType.set(type as SearchType);
-    this.query.set(term.trim());
+    const value = term.trim();
+    const selectedType = type as SearchType;
+
+
+    if (selectedType === 'name' && value.length > 50) {
+      this.searchError.set('El nombre no puede superar los 50 caracteres.');
+      return;
+    }
+
+    this.searchError.set('');
+    this.searchType.set(selectedType);
+    this.query.set(value);
+
   }
 
   onClear(input: HTMLInputElement): void {
     input.value = '';
+    this.searchError.set('');
     this.query.set('');
   }
 }

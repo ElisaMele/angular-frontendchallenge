@@ -22,6 +22,10 @@
     }
   </form>
 
+  @if (searchError()) {
+  <p class="text-sm text-red-600 -mt-4 mb-6">{{ searchError() }}</p>
+  }
+
 
   @if (cocktails.isLoading()) {
   <p class="py-8 text-slate-600">Cargando cócteles...</p>
