@@ -3,22 +3,37 @@ import { HttpResourceRequest, httpResource } from '@angular/common/http';
 import { environment } from '@env/environment';
 import { CocktailResponse } from './cocktail';
 
+export type SearchType = 'name' | 'ingredient' | 'id';
 @Injectable({ providedIn: 'root' })
 export class CocktailApi {
-  searchByName(name: Signal<string>) {
+search(query: Signal<string>, type: Signal<SearchType>) {
     return httpResource<CocktailResponse>((): HttpResourceRequest => {
-      const value = name().trim();
+      const value = query().trim();
 
-      if (value) {
+      if (!value) {
         return {
           url: `${environment.apiUrl}/search.php`,
-          params: { s: value },
+          params: { f: 'a' },
+        };
+      }
+
+      if (type() === 'ingredient') {
+        return {
+          url: `${environment.apiUrl}/filter.php`,
+          params: { i: value },
+        };
+      }
+
+      if (type() === 'id') {
+        return {
+          url: `${environment.apiUrl}/lookup.php`,
+          params: { i: value },
         };
       }
 
       return {
         url: `${environment.apiUrl}/search.php`,
-        params: { f: 'a' },
+        params: { s: value },
       };
     });
   }
