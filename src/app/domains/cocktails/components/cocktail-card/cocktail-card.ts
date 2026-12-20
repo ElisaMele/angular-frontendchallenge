@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cocktail } from '@domains/cocktails/cocktail';
 import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
@@ -11,6 +11,7 @@ import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
 export class CocktailCard {
   private readonly favoritesService = inject(CocktailFavorites);
 
+  readonly menuOpen = signal(false);
   readonly drink = input.required<Cocktail>();
   readonly isFavorite = computed(() =>
     this.favoritesService.isFavorite(this.drink().idDrink),
@@ -18,5 +19,9 @@ export class CocktailCard {
 
   onToggleFavorite(): void {
     this.favoritesService.toggle(this.drink());
+  }
+
+  toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
   }
 }

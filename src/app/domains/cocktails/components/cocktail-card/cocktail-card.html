@@ -1,13 +1,37 @@
 <article
     class="relative border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
-    <button type="button" (click)="onToggleFavorite()"
-        [attr.aria-label]="isFavorite() ? 'Quitar de favoritos' : 'Agregar a favoritos'"
-        class="absolute top-2 right-2 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-lg cursor-pointer">
-        {{ isFavorite() ? '❤️' : '🤍' }}
-    </button>
+    @if (isFavorite()) {
+    <span title="En favoritos" aria-label="En favoritos"
+        class="absolute top-2 right-2 z-10 w-9 h-9 rounded-full bg-white/90 shadow flex items-center justify-center text-lg">
+        ❤️
+    </span>
+    }
     <a [routerLink]="['/cocktails', drink().idDrink]" class="block">
         <img class="w-full aspect-square object-cover block" [src]="drink().strDrinkThumb" [alt]="drink().strDrink"
             loading="lazy" />
-        <h2 class="text-base font-medium p-3">{{ drink().strDrink }}</h2>
     </a>
+    <div class="relative flex items-center justify-between gap-2 p-3">
+        <a [routerLink]="['/cocktails', drink().idDrink]" class="text-base font-medium truncate hover:underline">
+            {{ drink().strDrink }}
+        </a>
+
+        <button type="button" (click)="toggleMenu()" aria-label="Más opciones"
+            class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer shrink-0">
+            ⋮
+        </button>
+
+        @if (menuOpen()) {
+        <div class="absolute right-3 bottom-12 z-20 w-48 bg-white border border-slate-200 rounded-lg shadow-lg py-1">
+            <a [routerLink]="['/cocktails', drink().idDrink]"
+                class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">
+                Ver detalles
+            </a>
+
+            <button type="button" (click)="onToggleFavorite(); toggleMenu()"
+                class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                {{ isFavorite() ? 'Quitar de favoritos' : 'Agregar a favoritos' }}
+            </button>
+        </div>
+        }
+    </div>
 </article>
