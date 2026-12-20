@@ -10,8 +10,13 @@
         Inicio
       </a>
       <a routerLink="/favorites" routerLinkActive="text-slate-900 underline underline-offset-4"
-        class="text-slate-600 hover:text-slate-900">
+        class="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
         Favoritos
+        @if (favoritesCount() > 0) {
+        <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-900 text-white no-underline">
+          {{ favoritesCount() }}
+        </span>
+        }
       </a>
     </div>
   </nav>

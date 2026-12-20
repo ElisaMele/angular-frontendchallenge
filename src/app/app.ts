@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
 
 @Component({
   selector: 'app-root',
@@ -7,5 +8,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('frontend-challenge');
+  private readonly favoritesService = inject(CocktailFavorites);
+  readonly favoritesCount = computed(() => this.favoritesService.favorites().length);
 }
