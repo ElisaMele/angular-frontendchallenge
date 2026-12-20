@@ -7,6 +7,7 @@ export interface Cocktail {
   strGlass?: string;
   strInstructions?: string;
   strInstructionsES?: string | null;
+  [key: string]: string | null | undefined;
 }
 
 export interface CocktailResponse {
