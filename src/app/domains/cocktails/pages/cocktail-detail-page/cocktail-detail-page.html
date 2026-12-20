@@ -4,7 +4,25 @@
     </a>
     @if (cocktailResource.isLoading()) {
     <p class="mt-4 text-slate-600">Cargando...</p>
+    } @if (cocktailResource.isLoading()) {
+    <p class="mt-4 text-slate-600">Cargando...</p>
     } @else if (drink(); as cocktail) {
-    <h1 class="text-2xl font-bold mt-4">{{ cocktail.strDrink }}</h1>
+    <article
+        class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+        <img class="w-full aspect-square object-cover rounded-lg" [src]="cocktail.strDrinkThumb"
+            [alt]="cocktail.strDrink" />
+
+        <div>
+            <h1 class="text-3xl font-bold mb-2">{{ cocktail.strDrink }}</h1>
+            <p class="text-sm text-slate-600 mb-6">
+                {{ cocktail.strCategory }} · {{ cocktail.strAlcoholic }} · {{ cocktail.strGlass }}
+            </p>
+
+            <h2 class="text-lg font-semibold mb-2">Preparación</h2>
+            <p class="text-slate-700 leading-relaxed">
+                {{ cocktail.strInstructionsES || cocktail.strInstructions }}
+            </p>
+        </div>
+    </article>
     }
 </section>
