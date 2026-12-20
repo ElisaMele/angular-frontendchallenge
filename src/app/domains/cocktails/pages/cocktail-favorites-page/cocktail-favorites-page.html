@@ -1,0 +1,16 @@
+<section class="max-w-6xl mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-6">Mis favoritos</h1>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    @for (drink of favorites(); track drink.idDrink) {
+      <app-cocktail-card [drink]="drink" />
+    } @empty {
+      <div class="col-span-full py-12 text-center text-slate-600">
+        <p class="mb-4">Todavía no tenés cócteles en favoritos.</p>
+        <a routerLink="/" class="text-sm font-medium text-slate-900 underline">
+          Explorar cócteles
+        </a>
+      </div>
+    }
+  </div>
+</section>
