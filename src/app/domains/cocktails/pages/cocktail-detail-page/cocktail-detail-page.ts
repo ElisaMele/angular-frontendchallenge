@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CocktailApi } from '@domains/cocktails/cocktail-api';
+import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
 
 @Component({
     selector: 'app-cocktail-detail-page',
@@ -9,6 +10,7 @@ import { CocktailApi } from '@domains/cocktails/cocktail-api';
 })
 export class CocktailDetailPage {
     private readonly cocktailApi = inject(CocktailApi);
+    private readonly favoritesService = inject(CocktailFavorites);
 
     readonly id = input.required<string>();
     readonly cocktailResource = this.cocktailApi.getById(this.id);
@@ -29,4 +31,15 @@ export class CocktailDetailPage {
         }
         return items;
     });
+
+    readonly isFavorite = computed(() =>
+        this.favoritesService.isFavorite(this.id()),
+    );
+
+    onToggleFavorite(): void {
+        const current = this.drink();
+        if (current) {
+            this.favoritesService.toggle(current);
+        }
+    }
 }
