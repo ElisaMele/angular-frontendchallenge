@@ -16,6 +16,13 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'favorites',
+    loadComponent: () =>
+      import('@domains/cocktails/pages/cocktail-favorites-page/cocktail-favorites-page').then(
+        (m) => m.CocktailFavoritesPage,
+      ),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

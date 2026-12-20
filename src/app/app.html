@@ -1,1 +1,22 @@
-<router-outlet />
+<header class="bg-white border-b border-slate-200">
+  <nav class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+    <a routerLink="/" class="font-bold text-lg text-slate-900">
+      Cocktails
+    </a>
+
+    <div class="flex items-center gap-6 text-sm font-medium">
+      <a routerLink="/" routerLinkActive="text-slate-900 underline underline-offset-4"
+        [routerLinkActiveOptions]="{ exact: true }" class="text-slate-600 hover:text-slate-900">
+        Inicio
+      </a>
+      <a routerLink="/favorites" routerLinkActive="text-slate-900 underline underline-offset-4"
+        class="text-slate-600 hover:text-slate-900">
+        Favoritos
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
