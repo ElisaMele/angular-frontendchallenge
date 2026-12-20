@@ -12,8 +12,8 @@ search(query: Signal<string>, type: Signal<SearchType>) {
 
       if (!value) {
         return {
-          url: `${environment.apiUrl}/search.php`,
-          params: { f: 'a' },
+          url: `${environment.apiUrl}/filter.php`,
+          params: { a: 'Alcoholic' },
         };
       }
 

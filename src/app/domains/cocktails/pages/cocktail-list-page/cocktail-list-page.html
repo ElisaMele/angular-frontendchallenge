@@ -35,11 +35,17 @@
   <p class="py-8 text-red-600">Ocurrió un error al cargar los cócteles.</p>
   } @else {
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-    @for (drink of cocktails.value()?.drinks ?? []; track drink.idDrink) {
+    @for (drink of visibleCocktails(); track drink.idDrink) {
     <app-cocktail-card [drink]="drink" />
     } @empty {
     <p class="py-8 text-slate-600">No se encontraron cócteles.</p>
     }
   </div>
+
+  @if (hasMore()) {
+  <div #loadMoreTrigger class="py-8 text-center text-sm text-slate-500">
+    Cargando más cócteles...
+  </div>
+  }
   }
 </section>

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { CocktailApi, SearchType } from '@domains/cocktails/cocktail-api';
 import { CocktailCard } from '@domains/cocktails/components/cocktail-card/cocktail-card';
 @Component({
@@ -14,6 +14,21 @@ export class CocktailListPage {
     readonly selectedType = signal<SearchType>('name');
     readonly searchError = signal('');
     readonly cocktails = this.cocktailApi.search(this.query, this.searchType);
+
+    private readonly pageSize = 8;
+    readonly visibleCount = signal(this.pageSize);
+
+    readonly visibleCocktails = computed(() =>
+        (this.cocktails.value()?.drinks ?? []).slice(0, this.visibleCount()),
+    );
+
+    readonly hasMore = computed(
+        () => this.visibleCount() < (this.cocktails.value()?.drinks?.length ?? 0),
+    );
+
+    loadMore(): void {
+        this.visibleCount.update((count) => count + this.pageSize);
+    }
 
     onSearch(event: Event, term: string, type: string): void {
         event.preventDefault();
@@ -34,7 +49,7 @@ export class CocktailListPage {
         this.searchError.set('');
         this.searchType.set(selectedType);
         this.query.set(value);
-
+        this.visibleCount.set(this.pageSize);
     }
 
 
@@ -57,5 +72,27 @@ export class CocktailListPage {
         input.value = '';
         this.searchError.set('');
         this.query.set('');
+        this.visibleCount.set(this.pageSize);
+    }
+
+    private readonly loadMoreTrigger = viewChild<ElementRef<HTMLElement>>('loadMoreTrigger');
+
+    constructor() {
+        effect((onCleanup) => {
+            const trigger = this.loadMoreTrigger()?.nativeElement;
+            if (!trigger) return;
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    if (entries[0]?.isIntersecting && this.hasMore()) {
+                        this.loadMore();
+                    }
+                },
+                { rootMargin: '200px' },
+            );
+
+            observer.observe(trigger);
+            onCleanup(() => observer.disconnect());
+        });
     }
 }
