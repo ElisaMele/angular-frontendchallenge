@@ -1,7 +1,7 @@
 <section class="max-w-7xl mx-auto p-6">
   <h1 class="text-3xl font-bold mb-6">Cócteles</h1>
   <form class="flex flex-col sm:flex-row gap-3 mb-6" (submit)="onSearch($event, searchInput.value, searchSelect.value)">
-    <select #searchSelect (change)="onTypeChange(searchSelect.value, searchInput)"
+    <select #searchSelect (change)="onTypeChange(searchSelect.value, searchInput)" aria-label="Tipo de búsqueda"
       class="border border-slate-300 rounded-lg px-3 py-2 bg-white">
       <option value="name">Nombre</option>
       <option value="ingredient">Ingrediente</option>
@@ -9,7 +9,7 @@
     </select>
 
     <input #searchInput type="text" [attr.inputmode]="selectedType() === 'id' ? 'numeric' : 'text'"
-      (input)="onInput(searchInput)" placeholder="Ej: Margarita, Gin o 11007"
+      aria-label="Buscar cóctel" (input)="onInput(searchInput)" placeholder="Ej: Margarita, Gin o 11007"
       class="flex-1 border border-slate-300 rounded-lg px-3 py-2" />
 
     <button type="submit" class="bg-slate-900 text-white px-5 py-2 rounded-lg hover:bg-slate-700 cursor-pointer">
@@ -25,12 +25,12 @@
   </form>
 
   @if (searchError()) {
-  <p class="text-sm text-red-600 -mt-4 mb-6">{{ searchError() }}</p>
+  <p role="alert" class="text-sm text-red-600 -mt-4 mb-6">{{ searchError() }}</p>
   }
 
 
   @if (cocktails.isLoading()) {
-  <p class="py-8 text-slate-600">Cargando cócteles...</p>
+  <p aria-live="polite" class="py-8 text-slate-600">Cargando cócteles...</p>
   } @else if (cocktails.error()) {
   <p class="py-8 text-red-600">Ocurrió un error al cargar los cócteles.</p>
   } @else {

@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CocktailApi } from '@domains/cocktails/cocktail-api';
 import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
@@ -7,6 +7,7 @@ import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
     selector: 'app-cocktail-detail-page',
     imports: [RouterLink],
     templateUrl: './cocktail-detail-page.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CocktailDetailPage {
     private readonly cocktailApi = inject(CocktailApi);

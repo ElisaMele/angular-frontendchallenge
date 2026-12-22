@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Cocktail } from '@domains/cocktails/cocktail';
 import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
@@ -7,6 +7,7 @@ import { CocktailFavorites } from '@domains/cocktails/cocktail-favorites';
   selector: 'app-cocktail-card',
   imports: [RouterLink],
   templateUrl: './cocktail-card.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:click)': 'onDocumentClick($event)',
   },
