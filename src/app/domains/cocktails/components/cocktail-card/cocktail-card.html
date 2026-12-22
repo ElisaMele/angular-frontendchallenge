@@ -1,36 +1,36 @@
 <article
-    class="relative border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+    class="group relative border border-neutral-800/90 rounded-2xl overflow-hidden bg-[#131317] hover:border-amber-400/40 transition-all duration-200 shadow-md hover:shadow-xl hover:shadow-black/40">
     @if (isFavorite()) {
     <span title="En favoritos" aria-label="En favoritos"
-        class="absolute top-2 right-2 z-10 w-9 h-9 rounded-full bg-white/90 shadow flex items-center justify-center text-lg">
-        ❤️
+        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-neutral-950/80 backdrop-blur border border-amber-400/30 flex items-center justify-center text-amber-400 text-base shadow">
+        ♥
     </span>
     }
-    <a [routerLink]="['/cocktails', drink().idDrink]" class="block">
-        <img class="w-full aspect-square object-cover block" [src]="drink().strDrinkThumb" [alt]="drink().strDrink"
+    <a [routerLink]="['/cocktails', drink().idDrink]" class="block overflow-hidden">
+        <img class="w-full aspect-square object-cover block group-hover:scale-105 transition-transform duration-300" [src]="drink().strDrinkThumb" [alt]="drink().strDrink"
             loading="lazy" />
     </a>
-    <div class="relative flex items-center justify-between gap-2 p-3">
-        <a [routerLink]="['/cocktails', drink().idDrink]" class="text-base font-medium truncate hover:underline">
+    <div class="relative flex items-center justify-between gap-2 p-4">
+        <a [routerLink]="['/cocktails', drink().idDrink]" class="font-display text-lg font-semibold text-neutral-100 truncate hover:text-amber-400 transition-colors">
             {{ drink().strDrink }}
         </a>
 
         <button type="button" (click)="toggleMenu()" aria-label="Más opciones" aria-haspopup="menu"
             [attr.aria-expanded]="menuOpen()"
-            class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer shrink-0">
+            class="w-8 h-8 rounded-full hover:bg-neutral-800 flex items-center justify-center text-neutral-400 hover:text-amber-400 cursor-pointer shrink-0 transition-colors">
             ⋮
         </button>
 
         @if (menuOpen()) {
         <div role="menu"
-            class="absolute right-3 bottom-12 z-20 w-48 bg-white border border-slate-200 rounded-lg shadow-lg py-1">
+            class="absolute right-4 bottom-14 z-20 w-48 bg-[#1b1b21] border border-neutral-700 rounded-xl shadow-2xl py-1.5">
             <a role="menuitem" [routerLink]="['/cocktails', drink().idDrink]"
-                class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">
+                class="block px-4 py-2 text-sm text-neutral-200 hover:bg-neutral-800 hover:text-amber-400 transition-colors">
                 Ver detalles
             </a>
 
             <button role="menuitem" type="button" (click)="onToggleFavorite(); toggleMenu()"
-                class="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 cursor-pointer">
+                class="w-full text-left px-4 py-2 text-sm text-neutral-200 hover:bg-neutral-800 hover:text-amber-400 cursor-pointer transition-colors">
                 {{ isFavorite() ? 'Quitar de favoritos' : 'Agregar a favoritos' }}
             </button>
         </div>

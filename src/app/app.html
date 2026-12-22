@@ -1,19 +1,20 @@
-<header class="bg-white border-b border-slate-200">
-  <nav class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-    <a routerLink="/" class="font-bold text-lg text-slate-900">
+<header class="sticky top-0 z-30 bg-[#0b0b0e]/90 backdrop-blur border-b border-neutral-800/80">
+  <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a routerLink="/" class="font-display font-bold text-xl text-amber-400 tracking-wide flex items-center gap-2">
+      <span aria-hidden="true">🍸</span>
       Cocktails
     </a>
 
     <div class="flex items-center gap-6 text-sm font-medium">
-      <a routerLink="/" routerLinkActive="text-slate-900 underline underline-offset-4"
-        [routerLinkActiveOptions]="{ exact: true }" class="text-slate-600 hover:text-slate-900">
+      <a routerLink="/" routerLinkActive="text-amber-400 border-b-2 border-amber-400 pb-1"
+        [routerLinkActiveOptions]="{ exact: true }" class="text-neutral-400 hover:text-amber-300 transition-colors">
         Inicio
       </a>
-      <a routerLink="/favorites" routerLinkActive="text-slate-900 underline underline-offset-4"
-        class="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+      <a routerLink="/favorites" routerLinkActive="text-amber-400 border-b-2 border-amber-400 pb-1"
+        class="inline-flex items-center gap-2 text-neutral-400 hover:text-amber-300 transition-colors">
         Favoritos
         @if (favoritesCount() > 0) {
-        <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-900 text-white no-underline">
+        <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-400 text-neutral-950">
           {{ favoritesCount() }}
         </span>
         }
