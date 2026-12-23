@@ -19,12 +19,17 @@ export class CocktailListPage {
     private readonly pageSize = 8;
     readonly visibleCount = signal(this.pageSize);
 
+    readonly allCocktails = computed(() => {
+        const drinks = this.cocktails.value()?.drinks;
+        return Array.isArray(drinks) ? drinks : [];
+    });
+
     readonly visibleCocktails = computed(() =>
-        (this.cocktails.value()?.drinks ?? []).slice(0, this.visibleCount()),
+        this.allCocktails().slice(0, this.visibleCount()),
     );
 
     readonly hasMore = computed(
-        () => this.visibleCount() < (this.cocktails.value()?.drinks?.length ?? 0),
+        () => this.visibleCount() < this.allCocktails().length,
     );
 
     loadMore(): void {
