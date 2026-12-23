@@ -1,40 +1,79 @@
-# FrontendChallenge
+# 🍸 Cocktails - Explorador de Coctelería
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Aplicación web responsive para descubrir, buscar y guardar cócteles, desarrollada con **Angular** y **Tailwind CSS** consumiendo la API pública de [TheCocktailDB](https://www.thecocktaildb.com/).
 
-## Development server
+---
 
-To start a local development server, run:
+## ✨ Funcionalidades principales
 
-```bash
-ng serve
+- **Listado con scroll infinito:** carga progresiva de cócteles mediante `IntersectionObserver` y `loading="lazy"` en imágenes.
+- **Búsqueda multipropósito:** filtrado por **Nombre**, **Ingrediente** o **ID**, con validaciones de entrada (límite de caracteres y solo números para ID).
+- **Vista de detalle:** muestra ingredientes, medidas, categoría, tipo de vaso e instrucciones de preparación.
+- **Gestión de favoritos:** agregar/quitar cócteles desde la tarjeta, con contador reactivo en el header y persistencia local.
+- **Diseño responsive (estética *Speakeasy*):** tema oscuro con acentos ámbar y tipografía *Playfair Display*; tarjetas horizontales en mobile para facilitar la lectura, y grilla de 2 a 4 columnas en tablet/escritorio.
+- **Accesibilidad:** uso de atributos ARIA (`aria-label`, `aria-haspopup`, `aria-expanded`, `role="menu"`, `role="alert"`, `aria-live`).
+
+---
+
+## 📁 Estructura del proyecto
+
+El proyecto sigue una organización orientada a **dominios** (`domains`) y alias de TypeScript (`@domains`, `@env`) para mantener los imports limpios y escalables:
+
+```text
+src/
+├── environments/               # Configuración de variables (URL base de la API)
+└── app/
+    ├── app.ts / app.html       # Layout principal y barra de navegación
+    ├── app.routes.ts           # Definición de rutas y títulos dinámicos
+    └── domains/
+        └── cocktails/
+            ├── cocktail.ts             # Modelos e interfaces TypeScript
+            ├── cocktail-api.ts         # Servicio HTTP con httpResource
+            ├── cocktail-favorites.ts   # Estado y persistencia de favoritos
+            ├── components/
+            │   └── cocktail-card/      # Tarjeta reutilizable con menú contextual
+            └── pages/
+                ├── cocktail-list-page/       # Inicio, buscador e infinite scroll
+                ├── cocktail-detail-page/     # Detalle del cóctel
+                └── cocktail-favorites-page/  # Listado de favoritos guardados
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🛠️ Decisiones técnicas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular Signals y `ChangeDetectionStrategy.OnPush`:** se utilizó el modelo reactivo basado en Signals (`signal`, `computed`, `effect`) junto con `OnPush` en los componentes para minimizar ciclos innecesarios de detección de cambios y simplificar el manejo de estado sin sobrecargar con RxJS donde no hace falta.
+- **`httpResource` para consumo de API:** permite declarar peticiones HTTP reactivas vinculadas directamente a signals (`query`, `searchType`, `id`), exponiendo de forma nativa los estados `isLoading()`, `error()` y `value()`.
+- **Manejo de inconsistencias de la API:** el endpoint `filter.php` de TheCocktailDB devuelve el string `"no data found"` en lugar de un array vacío cuando no hay coincidencias. Se incorporó una validación con `Array.isArray()` en el estado derivado (`allCocktails`) para garantizar una UI estable y mostrar el estado vacío correspondiente.
+- **Tailwind CSS:** elegido para iterar rápido el diseño, mantener consistencia en la paleta de colores y adaptar el layout de las tarjetas entre mobile (horizontal) y desktop (vertical) sin escribir CSS repetitivo.
+- **Paginación en cliente con `IntersectionObserver`:** como la API devuelve el listado completo de resultados en una sola respuesta, se implementó paginación progresiva en el frontend para evitar renderizar decenas de imágenes a la vez y mejorar el rendimiento inicial
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🚀 Cómo ejecutar y probar la aplicación
 
-```bash
-ng generate --help
-```
+### Requisitos previos
+- **Node.js** (v20 o superior recomendado)
+- **npm**
 
-## Building
+### Instalación y ejecución local
 
-To build the project run:
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/](https://github.com/)<tu-usuario>/<tu-repo>.git
+   cd <tu-repo>
+   ```
 
-```bash
-ng build
-```
+2. Instalar dependencias:
+   ```bash
+   npm install
+   ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+3. Iniciar el servidor de desarrollo:
+   ```bash
+   npm start
+   ```
+   La aplicación quedará disponible en `http://localhost:4200/`.
 
 ## Running unit tests
 
