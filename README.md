@@ -60,8 +60,8 @@ src/
 
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/](https://github.com/)<tu-usuario>/<tu-repo>.git
-   cd <tu-repo>
+   git clone http://slnxbitbucket01:7990/scm/~sberteloot/angular_mele.git
+   cd angular_mele
    ```
 
 2. Instalar dependencias:
