@@ -1,13 +1,13 @@
-<section class="max-w-7xl mx-auto p-6">
-  <div class="text-center mb-10">
-    <h1 class="font-display text-4xl sm:text-5xl font-bold text-amber-400 mb-3">
+<section class="max-w-7xl mx-auto px-4 py-6 sm:px-6 sm:py-10">
+  <div class="text-center mb-6 sm:mb-10">
+    <h1 class="font-display text-3xl sm:text-5xl font-bold text-amber-400 mb-3">
       Cócteles
     </h1>
     <p class="text-neutral-400 text-sm sm:text-base">
       Descubrí coctelería clásica, de autor y combinados
     </p>
   </div>
-  <form class="flex flex-col sm:flex-row gap-3 mb-8 p-3 rounded-2xl bg-[#131317] border border-neutral-800 shadow-lg" (submit)="onSearch($event, searchInput.value, searchSelect.value)">
+  <form class="flex flex-col sm:flex-row gap-2 sm:gap-3 mb-6 sm:mb-8 p-2.5 sm:p-3 rounded-2xl bg-[#131317] border border-neutral-800 shadow-lg" (submit)="onSearch($event, searchInput.value, searchSelect.value)">
     <select #searchSelect (change)="onTypeChange(searchSelect.value, searchInput)" aria-label="Tipo de búsqueda"
       class="bg-[#0b0b0e] text-neutral-100 border border-neutral-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-amber-400/70">
       <option value="name">Nombre</option>
@@ -41,7 +41,7 @@
   } @else if (cocktails.error()) {
   <p class="py-12 text-center text-rose-400">Ocurrió un error al cargar los cócteles.</p>
   } @else {
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
     @for (drink of visibleCocktails(); track drink.idDrink) {
     <app-cocktail-card [drink]="drink" />
     } @empty {

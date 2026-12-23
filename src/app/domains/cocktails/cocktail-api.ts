@@ -45,6 +45,3 @@ search(query: Signal<string>, type: Signal<SearchType>) {
     }));
   }
 }
-
-
-

@@ -1,36 +1,40 @@
-<article
-    class="group relative border border-neutral-800/90 rounded-2xl overflow-hidden bg-[#131317] hover:border-amber-400/40 transition-all duration-200 shadow-md hover:shadow-xl hover:shadow-black/40">
+<article [class.z-20]="menuOpen()"
+    class="group relative flex sm:block border border-neutral-800/90 rounded-2xl bg-[#131317] hover:border-amber-400/40 transition-all duration-200 shadow-md">
     @if (isFavorite()) {
     <span title="En favoritos" aria-label="En favoritos"
-        class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-neutral-950/80 backdrop-blur border border-amber-400/30 flex items-center justify-center text-amber-400 text-base shadow">
+        class="absolute top-2 left-2 sm:left-auto sm:top-3 sm:right-3 z-10 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-neutral-950/80 backdrop-blur border border-amber-400/30 flex items-center justify-center text-amber-400 text-sm sm:text-base shadow">
         ♥
     </span>
     }
-    <a [routerLink]="['/cocktails', drink().idDrink]" class="block overflow-hidden">
-        <img class="w-full aspect-square object-cover block group-hover:scale-105 transition-transform duration-300" [src]="drink().strDrinkThumb" [alt]="drink().strDrink"
-            loading="lazy" />
+
+    <a [routerLink]="['/cocktails', drink().idDrink]"
+        class="block w-28 h-28 sm:w-full sm:h-auto shrink-0 overflow-hidden rounded-l-2xl sm:rounded-l-none sm:rounded-t-2xl">
+        <img class="w-full h-full sm:aspect-square object-cover block group-hover:scale-105 transition-transform duration-300"
+            [src]="drink().strDrinkThumb" [alt]="drink().strDrink" loading="lazy" />
     </a>
-    <div class="relative flex items-center justify-between gap-2 p-4">
-        <a [routerLink]="['/cocktails', drink().idDrink]" class="font-display text-lg font-semibold text-neutral-100 truncate hover:text-amber-400 transition-colors">
+
+    <div class="relative flex-1 min-w-0 flex items-center justify-between gap-2 p-4">
+        <a [routerLink]="['/cocktails', drink().idDrink]"
+            class="font-display text-base sm:text-lg font-semibold text-neutral-100 line-clamp-2 sm:truncate hover:text-amber-400 transition-colors">
             {{ drink().strDrink }}
         </a>
 
         <button type="button" (click)="toggleMenu()" aria-label="Más opciones" aria-haspopup="menu"
             [attr.aria-expanded]="menuOpen()"
-            class="w-8 h-8 rounded-full hover:bg-neutral-800 flex items-center justify-center text-neutral-400 hover:text-amber-400 cursor-pointer shrink-0 transition-colors">
+            class="w-10 h-10 sm:w-8 sm:h-8 rounded-full hover:bg-neutral-800 flex items-center justify-center text-neutral-400 hover:text-amber-400 cursor-pointer shrink-0 transition-colors text-lg sm:text-base">
             ⋮
         </button>
 
         @if (menuOpen()) {
         <div role="menu"
-            class="absolute right-4 bottom-14 z-20 w-48 bg-[#1b1b21] border border-neutral-700 rounded-xl shadow-2xl py-1.5">
+            class="absolute right-3 top-16 sm:top-auto sm:right-4 sm:bottom-14 z-30 w-48 bg-[#1b1b21] border border-neutral-700 rounded-xl shadow-2xl py-1.5">
             <a role="menuitem" [routerLink]="['/cocktails', drink().idDrink]"
-                class="block px-4 py-2 text-sm text-neutral-200 hover:bg-neutral-800 hover:text-amber-400 transition-colors">
+                class="block px-4 py-2.5 sm:py-2 text-sm text-neutral-200 hover:bg-neutral-800 hover:text-amber-400 transition-colors">
                 Ver detalles
             </a>
 
             <button role="menuitem" type="button" (click)="onToggleFavorite(); toggleMenu()"
-                class="w-full text-left px-4 py-2 text-sm text-neutral-200 hover:bg-neutral-800 hover:text-amber-400 cursor-pointer transition-colors">
+                class="w-full text-left px-4 py-2.5 sm:py-2 text-sm text-neutral-200 hover:bg-neutral-800 hover:text-amber-400 cursor-pointer transition-colors">
                 {{ isFavorite() ? 'Quitar de favoritos' : 'Agregar a favoritos' }}
             </button>
         </div>
