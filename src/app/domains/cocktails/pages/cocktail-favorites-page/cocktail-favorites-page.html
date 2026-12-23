@@ -1,16 +1,22 @@
-<section class="max-w-6xl mx-auto p-6">
-  <h1 class="text-2xl font-bold mb-6">Mis favoritos</h1>
+<section class="max-w-7xl mx-auto px-6 py-10">
+    <div class="mb-8">
+        <h1 class="text-2xl font-bold mb-6">Mis favoritos</h1>
+        <p class="text-neutral-400 text-sm sm:text-base">
+            Tu selección personal de cócteles guardados
+        </p>
+    </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-    @for (drink of favorites(); track drink.idDrink) {
-      <app-cocktail-card [drink]="drink" />
-    } @empty {
-      <div class="col-span-full py-12 text-center text-slate-600">
-        <p class="mb-4">Todavía no tenés cócteles en favoritos.</p>
-        <a routerLink="/" class="text-sm font-medium text-slate-900 underline">
-          Explorar cócteles
-        </a>
-      </div>
-    }
-  </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        @for (drink of favorites(); track drink.idDrink) {
+        <app-cocktail-card [drink]="drink" />
+        } @empty {
+        <div class="col-span-full py-16 text-center bg-[#131317] border border-neutral-800 rounded-2xl">
+            <p class="text-neutral-400 mb-5">Todavía no tenés cócteles en favoritos.</p>
+            <a routerLink="/"
+                class="inline-block bg-amber-400 text-neutral-950 font-semibold px-6 py-2.5 rounded-xl hover:bg-amber-300 transition">
+                Explorar cócteles
+            </a>
+        </div>
+        }
+    </div>
 </section>
