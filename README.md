@@ -6,14 +6,10 @@ Aplicación web responsive para descubrir, buscar y guardar cócteles, desarroll
 
 ## 📸 Demo
 
-### Búsqueda y scroll infinito (Desktop)
-![Búsqueda y scroll infinito](docs/demo-search.gif)
+| Búsqueda y scroll infinito (Desktop) | Favoritos y vista de detalle (Desktop) | Diseño responsive (Mobile) |
+| :---: | :---: | :---: |
+| ![Búsqueda y scroll infinito](docs/demo-search.gif) | ![Favoritos y detalle](docs/demo-favorites.gif) | ![Vista mobile](docs/demo-mobile.gif) |
 
-### Favoritos y vista de detalle (Desktop)
-![Favoritos y detalle](docs/demo-favorites.gif)
-
-### Diseño responsive (Mobile)
-![Vista mobile](docs/demo-mobile.gif)
 
 ## ✨ Funcionalidades principales
 
