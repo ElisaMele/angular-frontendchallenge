@@ -36,14 +36,26 @@ export class CocktailListPage {
         this.visibleCount.update((count) => count + this.pageSize);
     }
 
+    private readonly onlyLettersRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/;
+
     onSearch(event: Event, term: string, type: string): void {
         event.preventDefault();
         const value = term.trim();
         const selectedType = type as SearchType;
 
+        if (selectedType === 'name') {
+            if (value.length > 50) {
+                this.searchError.set('El nombre no puede superar los 50 caracteres.');
+                return;
+            }
+            if (value && !this.onlyLettersRegex.test(value)) {
+                this.searchError.set('El nombre solo puede contener letras.');
+                return;
+            }
+        }
 
-        if (selectedType === 'name' && value.length > 50) {
-            this.searchError.set('El nombre no puede superar los 50 caracteres.');
+        if (selectedType === 'ingredient' && value && !this.onlyLettersRegex.test(value)) {
+            this.searchError.set('El ingrediente solo puede contener letras.');
             return;
         }
 
@@ -58,19 +70,28 @@ export class CocktailListPage {
         this.visibleCount.set(this.pageSize);
     }
 
-
     onTypeChange(type: string, input: HTMLInputElement): void {
         this.selectedType.set(type as SearchType);
         this.searchError.set('');
-
-        if (type === 'id') {
-            input.value = input.value.replace(/\D/g, '');
-        }
+        this.sanitizeInput(input);
     }
 
     onInput(input: HTMLInputElement): void {
-        if (this.selectedType() === 'id') {
+        this.sanitizeInput(input);
+    }
+
+    private sanitizeInput(input: HTMLInputElement): void {
+        const type = this.selectedType();
+
+        if (type === 'id') {
             input.value = input.value.replace(/\D/g, '');
+            return;
+        }
+
+        input.value = input.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, '');
+
+        if (type === 'name' && input.value.length > 50) {
+            input.value = input.value.slice(0, 50);
         }
     }
 
