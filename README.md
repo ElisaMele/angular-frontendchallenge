@@ -34,9 +34,10 @@ src/
     ├── app.routes.ts           # Definición de rutas y títulos dinámicos
     └── domains/
         └── cocktails/
-            ├── cocktail.ts             # Modelos e interfaces TypeScript
-            ├── cocktail-api.ts         # Servicio HTTP con httpResource
-            ├── cocktail-favorites.ts   # Estado y persistencia de favoritos
+            ├── cocktail.ts               # Modelos e interfaces TypeScript
+            ├── cocktail-api.ts           # Servicio HTTP con httpResource
+            ├── cocktail-favorites.ts     # Estado y persistencia de favoritos
+            ├── cocktail-search-state.ts  # Persistencia de búsqueda y posición de scroll
             ├── components/
             │   └── cocktail-card/      # Tarjeta reutilizable con menú contextual
             └── pages/

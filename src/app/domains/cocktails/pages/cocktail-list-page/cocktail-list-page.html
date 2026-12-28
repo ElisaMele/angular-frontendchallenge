@@ -10,14 +10,14 @@
   <form
     class="flex flex-col sm:flex-row gap-2 sm:gap-3 mb-6 sm:mb-8 p-2.5 sm:p-3 rounded-2xl bg-[#131317] border border-neutral-800 shadow-lg"
     (submit)="onSearch($event, searchInput.value, searchSelect.value)">
-    <select #searchSelect (change)="onTypeChange(searchSelect.value, searchInput)" aria-label="Tipo de búsqueda"
+    <select #searchSelect [value]="selectedType()" (change)="onTypeChange(searchSelect.value, searchInput)" aria-label="Tipo de búsqueda"
       class="bg-[#0b0b0e] text-neutral-100 border border-neutral-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-amber-400/70">
       <option value="name">Nombre</option>
       <option value="ingredient">Ingrediente</option>
       <option value="id">ID</option>
     </select>
 
-    <input #searchInput type="text" [attr.inputmode]="selectedType() === 'id' ? 'numeric' : 'text'"
+    <input #searchInput type="text" [value]="query()" [attr.inputmode]="selectedType() === 'id' ? 'numeric' : 'text'"
       [attr.maxlength]="selectedType() === 'name' ? 50 : null" aria-label="Buscar cóctel" (input)="onInput(searchInput)"
       placeholder="Ej: Margarita, Gin o 11007"
       class="flex-1 bg-[#0b0b0e] text-neutral-100 placeholder:text-neutral-500 border border-neutral-800 rounded-xl px-4 py-2.5 focus:outline-none focus:border-amber-400/70" />

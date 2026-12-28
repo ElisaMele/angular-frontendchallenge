@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { CocktailApi, SearchType } from '@domains/cocktails/cocktail-api';
+import { CocktailSearchState } from '@domains/cocktails/cocktail-search-state';
 import { CocktailCard } from '@domains/cocktails/components/cocktail-card/cocktail-card';
 @Component({
     selector: 'app-cocktail-list-page',
@@ -9,15 +10,19 @@ import { CocktailCard } from '@domains/cocktails/components/cocktail-card/cockta
 })
 export class CocktailListPage {
     private readonly cocktailApi = inject(CocktailApi);
+    private readonly searchState = inject(CocktailSearchState);
+    private readonly destroyRef = inject(DestroyRef);
 
-    readonly query = signal('');
-    readonly searchType = signal<SearchType>('name');
-    readonly selectedType = signal<SearchType>('name');
+    readonly query = this.searchState.query;
+    readonly searchType = this.searchState.searchType;
+    readonly selectedType = this.searchState.selectedType;
+    readonly visibleCount = this.searchState.visibleCount;
     readonly searchError = signal('');
+
     readonly cocktails = this.cocktailApi.search(this.query, this.searchType);
 
+    private readonly onlyLettersRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/;
     private readonly pageSize = 8;
-    readonly visibleCount = signal(this.pageSize);
 
     readonly allCocktails = computed(() => {
         const drinks = this.cocktails.value()?.drinks;
@@ -35,8 +40,6 @@ export class CocktailListPage {
     loadMore(): void {
         this.visibleCount.update((count) => count + this.pageSize);
     }
-
-    private readonly onlyLettersRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]+$/;
 
     onSearch(event: Event, term: string, type: string): void {
         event.preventDefault();
@@ -68,6 +71,7 @@ export class CocktailListPage {
         this.searchType.set(selectedType);
         this.query.set(value);
         this.visibleCount.set(this.pageSize);
+        this.searchState.resetScroll();
     }
 
     onTypeChange(type: string, input: HTMLInputElement): void {
@@ -100,11 +104,42 @@ export class CocktailListPage {
         this.searchError.set('');
         this.query.set('');
         this.visibleCount.set(this.pageSize);
+        this.searchState.resetScroll();
     }
 
     private readonly loadMoreTrigger = viewChild<ElementRef<HTMLElement>>('loadMoreTrigger');
 
     constructor() {
+
+        let scrollRestored = false;
+
+        const onScroll = () => {
+            if (!scrollRestored) return;
+            this.searchState.saveScroll(window.scrollX, window.scrollY);
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        this.destroyRef.onDestroy(() => {
+            window.removeEventListener('scroll', onScroll);
+        });
+
+        effect(() => {
+            if (scrollRestored || this.cocktails.isLoading()) return;
+
+            const { x, y } = this.searchState.scrollPosition;
+            if (x === 0 && y === 0) {
+                scrollRestored = true;
+                return;
+            }
+
+            if (this.visibleCocktails().length > 0) {
+                setTimeout(() => {
+                    window.scrollTo(x, y);
+                    scrollRestored = true;
+                }, 50);
+            }
+        });
+
         effect((onCleanup) => {
             const trigger = this.loadMoreTrigger()?.nativeElement;
             if (!trigger) return;
