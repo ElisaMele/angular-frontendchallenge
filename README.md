@@ -14,9 +14,10 @@ Aplicación web responsive para descubrir, buscar y guardar cócteles, desarroll
 ## ✨ Funcionalidades principales
 
 - **Listado con scroll infinito:** carga progresiva de cócteles mediante `IntersectionObserver` y `loading="lazy"` en imágenes.
-- **Búsqueda multipropósito:** filtrado por **Nombre**, **Ingrediente** o **ID**, con validaciones de entrada (límite de caracteres y solo números para ID).
+- **Búsqueda multipropósito:** filtrado por Nombre (solo letras, máx. 50 caracteres), Ingrediente (solo letras) o ID (solo números), con sanitización en tiempo real.
 - **Vista de detalle:** muestra ingredientes, medidas, categoría, tipo de vaso e instrucciones de preparación.
 - **Gestión de favoritos:** agregar/quitar cócteles desde la tarjeta, con contador reactivo en el header y persistencia local.
+- **Persistencia de estado y navegación:** mantiene la búsqueda activa, el paginado del infinite scroll y la posición de scroll `(X, Y)` al navegar al detalle y volver.
 - **Diseño responsive (estética *Speakeasy*):** tema oscuro con acentos ámbar y tipografía *Playfair Display*; tarjetas horizontales en mobile para facilitar la lectura, y grilla de 2 a 4 columnas en tablet/escritorio.
 - **Accesibilidad:** uso de atributos ARIA (`aria-label`, `aria-haspopup`, `aria-expanded`, `role="menu"`, `role="alert"`, `aria-live`).
 
@@ -54,7 +55,7 @@ src/
 - **`httpResource` para consumo de API:** permite declarar peticiones HTTP reactivas vinculadas directamente a signals (`query`, `searchType`, `id`), exponiendo de forma nativa los estados `isLoading()`, `error()` y `value()`.
 - **Manejo de inconsistencias de la API:** el endpoint `filter.php` de TheCocktailDB devuelve el string `"no data found"` en lugar de un array vacío cuando no hay coincidencias. Se incorporó una validación con `Array.isArray()` en el estado derivado (`allCocktails`) para garantizar una UI estable y mostrar el estado vacío correspondiente.
 - **Tailwind CSS:** elegido para iterar rápido el diseño, mantener consistencia en la paleta de colores y adaptar el layout de las tarjetas entre mobile (horizontal) y desktop (vertical) sin escribir CSS repetitivo.
-- **Paginación en cliente con `IntersectionObserver`:** como la API devuelve el listado completo de resultados en una sola respuesta, se implementó paginación progresiva en el frontend para evitar renderizar decenas de imágenes a la vez y mejorar el rendimiento inicial
+- **Paginación en cliente con `IntersectionObserver`:** como la API devuelve el listado completo de resultados en una sola respuesta, se implementó paginación progresiva en el frontend para evitar renderizar decenas de imágenes a la vez y mejorar el rendimiento inicial.
 
 ---
 
@@ -83,24 +84,10 @@ src/
    ```
    La aplicación quedará disponible en `http://127.0.0.1:4200/`.
 
-## Running unit tests
+## Test unitarios
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Para ejecutar los tests unitarios con Vitest:
 
 ```bash
-ng e2e
+npm test
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
